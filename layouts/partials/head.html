@@ -67,6 +67,9 @@
   {{ with resources.Get "css/local-fonts.css" | minify }}
   <style>{{ .Content|safeCSS }}</style>
   {{ end }}
+  {{- range resources.Match "fonts/**" }}
+  {{- .Publish }}
+  {{- end }}
   <!-- quicklink require -->
   <!-- <script>
     /* Disable minification (remove `.min` from URL path) for more info 
