@@ -65,7 +65,8 @@
   }}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}">
   <!-- fonts -->
   {{ with resources.Get "css/local-fonts.css" | minify }}
-  <style>{{ .Content|safeCSS }}</style>
+    {{- $fontsCSS := resources.ExecuteAsTemplate "css/local-fonts.css" $ . | minify }}
+    <style>{{- $fontsCSS.Content|safeCSS }}</style>
   {{ end }}
   {{- range resources.Match "fonts/**" }}
   {{- .Publish }}
